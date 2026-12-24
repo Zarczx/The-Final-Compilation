@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "dnf install -y java-17-amazon-corretto-devel && npm install --prefix web",
+  "installCommand": "dnf install -y java-17-amazon-corretto-devel && npm install --prefix web && cd web/node_modules/ffmpeg-static && node install.js",
   "buildCommand": "node web/build.mjs",
   "outputDirectory": "web/dist"
 }
