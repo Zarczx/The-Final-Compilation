@@ -23,11 +23,16 @@
   </main>
 
   <section id="stage" hidden aria-label="The game">
-    <p id="status" role="status">Starting Java. The first time can take a minute.</p>
-    <div id="screen"><div id="display"></div></div>
+    <div id="screen">
+      <div id="display"></div>
+      <div id="loading">
+        <img src="logo.png" alt="" width="720" height="405">
+        <p id="status" role="status">Loading the game</p>
+        <progress id="bar" max="1" value="0" aria-label="Loading"></progress>
+      </div>
+    </div>
     <div class="tools">
       <button type="button" class="ghost" id="mute" aria-pressed="false">Sound on</button>
-      <button type="button" class="ghost" id="full">Full screen</button>
     </div>
   </section>
 

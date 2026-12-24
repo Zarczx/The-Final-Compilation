@@ -11,6 +11,14 @@ public class SoundUtil {
     private static native void nativeStop(int channel);
     private static native void nativeStopSfx();
     private static native void nativeFade(int durationMs);
+    private static native void nativeReady();
+    private static native void nativeLoading();
+
+    /** A slow step follows: the page shows its loading screen. */
+    public static void loading() { nativeLoading(); }
+
+    /** The screen is up: the page takes its loading screen away. */
+    public static void ready() { nativeReady(); }
 
     public static void play(String relativePath) { nativePlay(relativePath, 1.0f); }
     public static void play(String relativePath, float volume) { nativePlay(relativePath, volume); }

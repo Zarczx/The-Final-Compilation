@@ -188,4 +188,8 @@ public class SoundUtil {
         });
         fadeTimer.start();
     }
+
+    // The website shows a loading screen around slow steps; the download has nothing to show.
+    public static void loading() {}
+    public static void ready() {}
 }
