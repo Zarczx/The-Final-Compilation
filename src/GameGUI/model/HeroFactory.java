@@ -1,55 +1,57 @@
 package GameGUI.model;
 
-import GameGUI.logic.BattleLogic;
+import GameGUI.model.entity.base.Combatant;
+import GameGUI.model.entity.data.EnemyData;
+import GameGUI.model.entity.data.HeroDefinition;
+import GameGUI.model.entity.data.WeaponDef;
+import GameGUI.model.equipment.*;
 
-/**
- * HeroFactory — Handles the "How" of creating game objects.
- * Separates instantiation logic from data storage.
- */
 public class HeroFactory {
 
-    /**
-     * Builds a playable Hero Combatant from a definition.
-     * Maps skills to the special cooldown system and applies equipment buffs.
-     */
-    public static Combatant createHero(HeroData.HeroDefinition def) {
-        BattleLogic.Special special = null;
+    // Helper method to create the correct subclass based on the weapon definition
+    public static Weapon instantiateWeapon(WeaponDef def) {
+        if (def == null) return null;
+        return switch (def.type) {
+            case SWORD -> new Sword(def);
+            case BOW -> new Bow(def);
+            case STAFF -> new Staff(def);
+        };
+    }
 
-        // Map the 3rd skill (Ultimate) to the special system
-        if (def.skills != null && def.skills.length >= 3) {
-            HeroData.SkillDef ult = def.skills[2];
-            special = new BattleLogic.Special(
-                    ult.name, ult.icon, ult.description,
-                    ult.multiplier, ult.pierceArmor, ult.cooldown
-            );
-        }
 
-        // Apply equipment bonuses (starting gear)
+    public static Combatant createHero(HeroDefinition def) {
+        // ★ We no longer need to build a BattleLogic.Special here!
+
         int hp     = def.maxHp + (def.startingArmor != null ? def.startingArmor.hpBuff : 0);
         int atk    = def.attack + (def.startingWeapon != null ? def.startingWeapon.atkBuff : 0);
         int defStat= def.defense + (def.startingArmor != null ? def.startingArmor.defBuff : 0);
 
+        // ★ Removed 'special' from the end of this list
         Combatant hero = new Combatant(
                 def.name, def.role, def.emoji,
                 hp, atk, defStat,
-                def.maxEnergy, def.maxEnergy,
-                special
+                def.maxEnergy, def.maxEnergy
         );
 
-        // Ultimate locked for first 3 turns (matches console reference)
-        hero.specialCooldown = 3;
+        hero.setSpecialCooldown(3);
+
+        if (def.startingWeapon != null) {
+            hero.inventory.setEquippedWeapon(instantiateWeapon(def.startingWeapon));
+        }
+
+        if (def.startingArmor != null) {
+            hero.inventory.setEquippedArmor(new Armor(def.startingArmor));
+        }
 
         return hero;
     }
 
-    /**
-     * Builds an Enemy Combatant from a definition.
-     */
-    public static Combatant createEnemy(HeroData.EnemyDefinition def) {
+    public static Combatant createEnemy(EnemyData def){
+        // ★ Removed the 'null' at the end that used to represent 'special'
         return new Combatant(
-                def.name, def.role, def.emoji,
-                def.maxHp, def.attack, def.defense,
-                0, 0, null
+                def.getName(), def.getRole(), def.getEmoji(),
+                def.getMaxHp(), def.getAttack(), def.getDefense(),
+                0, 0
         );
     }
 }

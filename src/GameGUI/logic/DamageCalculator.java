@@ -1,68 +1,50 @@
 package GameGUI.logic;
 
-import GameGUI.model.Combatant;
-import GameGUI.model.HeroData.WeaponDef;
-
-import java.util.Random;
+import GameGUI.model.entity.base.Combatant;
 
 /**
- * DamageCalculator — Handles all math for attacks, defense, and weapon effects.
+ * DamageCalculator — Handles all math for attacks.
+ *
+ * All HP mutations go through Combatant's public mutators (takeDamage, heal)
+ * so clamping is always consistent and never duplicated here.
+ * Note: Status/DoT damage is now handled exclusively by the StatusManager.
  */
 public class DamageCalculator {
-    private static final Random rng = new Random();
 
-    public static int calculateDamage(Combatant attacker, Combatant defender, double skillMultiplier, boolean pierce) {
-        double base = attacker.effectiveAttack() * skillMultiplier;
-        double defVal = pierce ? defender.effectiveDefense() * 0.15 : defender.effectiveDefense() * 0.5;
+    // =========================================================================
+    // DAMAGE FORMULA
+    // =========================================================================
 
-        // Add a slight variance (85% to 115% damage)
-        double variance = 0.85 + rng.nextDouble() * 0.30;
-        double raw = (base - defVal) * variance;
+    /**
+     * Calculates and returns the final damage dealt by {@code attacker} to
+     * {@code defender}, applying skill multiplier and flat armor reduction.
+     *
+     * Does NOT apply the damage — the caller is responsible for calling
+     * {@code defender.takeDamage(result)} so the hit is logged correctly.
+     *
+     * @param attacker        the attacking Combatant
+     * @param defender        the defending Combatant
+     * @param skillMultiplier damage multiplier from the skill definition
+     * @param pierce          if true, armor is ignored completely (True Damage)
+     * @return final damage value
+     */
+    public static int calculateDamage(Combatant attacker, Combatant defender,
+                                      double skillMultiplier, boolean pierce) {
 
-        int damage = (int) Math.round(Math.max(1.0, raw));
-        return defender.defending ? Math.max(1, damage / 2) : damage;
-    }
+        // 1. Calculate base damage from multiplier (which already contains RNG bounds from BattleManager)
+        int damage = (int) Math.round(attacker.effectiveAttack() * skillMultiplier);
 
-    public static String applyWeaponEffects(Combatant hero, Combatant enemy, WeaponDef weaponDef, int damageDealt) {
-        if (weaponDef == null || damageDealt <= 0) return null;
-        StringBuilder effects = new StringBuilder();
+        // 2. Armor Pierce logic (Text version ignored defense entirely for piercing attacks)
+        int defVal = pierce ? 0 : defender.effectiveDefense();
 
-        // Lifesteal
-        if (weaponDef.lifestealPercent > 0) {
-            int heal = Math.max(1, (int)(damageDealt * weaponDef.lifestealPercent / 100.0));
-            heal = Math.min(heal, hero.maxHp - hero.currentHp);
-            if (heal > 0) {
-                hero.currentHp += heal;
-                effects.append("Lifesteal +").append(heal).append("HP ");
-            }
+        // 3. Flat defense subtraction
+        damage -= defVal;
+
+        // 4. Floor at 0 (Prevents healing the enemy if defense is higher than attack)
+        if (damage < 0) {
+            damage = 0;
         }
 
-        // Energy Restore
-        if (weaponDef.energyPerAttack > 0) {
-            hero.energy = Math.min(hero.maxEnergy, hero.energy + weaponDef.energyPerAttack);
-        }
-
-        // Confuse
-        if (weaponDef.confuseChance > 0 && rng.nextInt(100) < weaponDef.confuseChance) {
-            enemy.confused = true;
-            effects.append("CONFUSE ");
-        }
-
-        // Poison
-        if (weaponDef.poisonChance > 0 && rng.nextInt(100) < weaponDef.poisonChance) {
-            enemy.dotDamage = Math.max(enemy.dotDamage, Math.max(1, (int)(enemy.maxHp * 0.03)));
-            enemy.dotTurnsLeft += 2;
-            effects.append("POISON");
-        }
-
-        return effects.length() > 0 ? effects.toString().trim() : null;
-    }
-
-    public static int applyDoT(Combatant c) {
-        if (c.dotTurnsLeft <= 0 || c.dotDamage <= 0) return 0;
-        int dmg = c.dotDamage;
-        c.currentHp = Math.max(0, c.currentHp - dmg);
-        c.dotTurnsLeft--;
-        return dmg;
+        return damage;
     }
 }

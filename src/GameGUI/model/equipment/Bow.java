@@ -1,0 +1,40 @@
+package GameGUI.model.equipment;
+
+import GameGUI.model.entity.base.Combatant;
+import GameGUI.model.entity.data.WeaponDef;
+import GameGUI.model.entity.data.WeaponType;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Bow extends Weapon {
+
+    // ─── Bow Constants ───────────────────────────────────────────────────────
+    public static final WeaponDef WOODEN_BOW       = new WeaponDef(WeaponType.BOW, "Wooden Bow",       "⚪", 5,  0,  0, 0, 0, 0, 0, 0, 0);
+    public static final WeaponDef OAK_LONGBOW      = new WeaponDef(WeaponType.BOW, "Oak Longbow",      "🟢", 10, 0,  0, 0, 0, 0, 0, 0, 0);
+    public static final WeaponDef TWINSHOT_BOW     = new WeaponDef(WeaponType.BOW, "Twinshot Bow",     "🔵", 15, 0,  0, 0, 0, 0, 0, 0, 10);
+    public static final WeaponDef LIFEBLOOM_BOW    = new WeaponDef(WeaponType.BOW, "Lifebloom Bow",    "🔵", 15, 3,  0, 0, 0, 0, 0, 0, 0);
+    public static final WeaponDef AETHERSTRIKE_BOW = new WeaponDef(WeaponType.BOW, "Aetherstrike Bow", "🟣", 30, 5, 0, 0, 0, 0, 0, 0, 25);
+    public static final WeaponDef GOLDEN_TALON     = new WeaponDef(WeaponType.BOW, "Golden Talon",     "🟡", 50, 10, 0, 0, 0, 0, 0, 0, 35);
+
+    // ─── Constructor ─────────────────────────────────────────────────────────
+    public Bow(WeaponDef def) {
+        super(def);
+    }
+
+    @Override
+    public List<String> applyEffects(Combatant player, Combatant enemy, int damage) {
+        List<String> logs = new ArrayList<>();
+
+        applyBaseEffects(player, enemy, damage, logs);
+
+        // Bow-specific extra hit (Piercing Shot)
+        if (extraHitChance > 0 && Math.random() * 100 < extraHitChance) {
+            int extraDamage = (int) (damage * (0.20 + (Math.random() * 0.20)));
+            enemy.setCurrentHp(enemy.getCurrentHp() - extraDamage);
+            logs.add("🏹 Twinshot! Extra arrow hit for " + extraDamage + " damage!");
+        }
+
+        return logs;
+    }
+}
