@@ -21,7 +21,9 @@ button, .ghost {
 button:hover, .ghost:hover { box-shadow: 0 0 22px rgb(240 200 80 / .5); }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .fine, footer { font-size: .85rem; color: #b7a98c; }
-/* The game window is 1280 by 760; play.js scales it to the room there is. */
+/* The game window is 1280 by 760, the last 20 of it empty: #screen cuts those off. play.js scales both. */
 #screen { position: relative; overflow: hidden; background: #000; box-shadow: 0 0 60px rgb(0 0 0 / .8); }
 #display { width: 1280px; height: 760px; transform-origin: 0 0; text-align: left; line-height: normal; }
-#screen:fullscreen { display: grid; place-content: center; box-shadow: none; }
+#loading { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4%; background: #0c0a10; font-family: "Pixelari", monospace; }
+#loading img { width: 40%; height: auto; }
+#bar { width: 50%; height: 12px; accent-color: #f0c850; }
