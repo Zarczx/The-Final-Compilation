@@ -1,0 +1,27 @@
+@font-face { font-family: "Pixelari"; src: url("Pixelari.ttf"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+  color: #f3e9d2; background: #0c0a10 url("title.jpg") center / cover fixed;
+  font: 16px/1.6 system-ui, sans-serif; text-align: center; padding: 16px;
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 35%, rgb(12 10 16 / .55), rgb(12 10 16 / .94)); }
+a { color: #f0c850; }
+.back { align-self: flex-start; text-decoration: none; font-family: "Pixelari", monospace; }
+main, #stage { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; }
+h1 img { width: min(560px, 90vw); height: auto; }
+.lead { max-width: 34em; font-size: 1.15rem; }
+.actions, .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+button, .ghost {
+  font: 1.1rem "Pixelari", monospace; cursor: pointer; padding: 12px 28px; border-radius: 8px;
+  border: 2px solid #f0c850; background: #f0c850; color: #1a1208; text-decoration: none;
+}
+.ghost { background: rgb(12 10 16 / .6); color: #f0c850; }
+button:hover, .ghost:hover { box-shadow: 0 0 22px rgb(240 200 80 / .5); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fine, footer { font-size: .85rem; color: #b7a98c; }
+/* The game window is 1280 by 760; play.js scales it to the room there is. */
+#screen { position: relative; overflow: hidden; background: #000; box-shadow: 0 0 60px rgb(0 0 0 / .8); }
+#display { width: 1280px; height: 760px; transform-origin: 0 0; text-align: left; line-height: normal; }
+#screen:fullscreen { display: grid; place-content: center; box-shadow: none; }

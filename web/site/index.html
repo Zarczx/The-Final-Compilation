@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Final Compilation · Play in your browser</title>
+  <meta name="description" content="A turn-based fantasy RPG about programming exams, built in Java by a student team. Play it in your browser.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" id="back" href="https://arcenal.cloud/?from=game&amp;theme=dark">← Kel Arcenal's portfolio</a>
+
+  <main id="home">
+    <h1><img src="logo.png" alt="The Final Compilation" width="720" height="405"></h1>
+    <p class="lead">A turn-based fantasy RPG about programming exams. Three worlds, three stones, one way home.</p>
+    <div class="actions">
+      <button type="button" id="play">Play now</button>
+      <a class="ghost" id="get" href="TheFinalCompilation.jar" download>Download the .jar <small id="size"></small></a>
+    </div>
+    <p class="fine">Best on a computer, with a mouse and keyboard. Saves stay in this browser.<br>
+      The download needs Java 17 or newer: open it, or run <code>java -jar TheFinalCompilation.jar</code>.</p>
+  </main>
+
+  <section id="stage" hidden aria-label="The game">
+    <p id="status" role="status">Starting Java. The first time can take a minute.</p>
+    <div id="screen"><div id="display"></div></div>
+    <div class="tools">
+      <button type="button" class="ghost" id="mute" aria-pressed="false">Sound on</button>
+      <button type="button" class="ghost" id="full">Full screen</button>
+    </div>
+  </section>
+
+  <footer>Made by John Michael Arcenal and team · Java Swing, running in the browser with <a href="https://cheerpj.com/">CheerpJ</a></footer>
+
+  <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

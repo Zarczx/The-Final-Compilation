@@ -19,3 +19,8 @@
 /out/
 /target/
 *.class
+
+# Website build
+/web/node_modules/
+/web/work/
+/web/dist/
